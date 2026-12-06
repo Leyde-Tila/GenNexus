@@ -1,0 +1,76 @@
+@base = http://localhost:3001/api
+@token = COLE_TOKEN_DO_LOGIN
+@perfilId = 1
+@marcadorId = 1
+
+### Login (use a senha exibida por npm run demo)
+POST {{base}}/auth/login
+Content-Type: application/json
+
+{"email":"ana@gennexus.test","senha":"SENHA_GERADA"}
+
+### Usuário autenticado
+GET {{base}}/auth/me
+Authorization: Bearer {{token}}
+
+### Listar perfis
+GET {{base}}/perfis
+Authorization: Bearer {{token}}
+
+### Criar perfil
+POST {{base}}/perfis
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{"nome":"Perfil fictício de teste","pais":"Brasil","consentimento":true}
+
+### Editar perfil (substitua pelo ID do perfil de teste)
+PUT {{base}}/perfis/{{perfilId}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{"nome":"Perfil fictício atualizado","pais":"Brasil","consentimento":true}
+
+### Criar marcador (use o ID de teste)
+POST {{base}}/marcadores
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{"perfilId":{{perfilId}},"cromossomo":1,"rsid":"rs90000","posicao":900000,"genotipo":"AG","origemA":"P1","origemB":"M1"}
+
+### Listar marcadores
+GET {{base}}/marcadores?perfilId={{perfilId}}
+Authorization: Bearer {{token}}
+
+### Atualizar marcador
+PUT {{base}}/marcadores/{{marcadorId}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{"cromossomo":1,"rsid":"rs90000","posicao":900000,"genotipo":"AA","origemA":"P1","origemB":"M1"}
+
+### Comparar perfil de referência
+POST {{base}}/correspondencias/comparar
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{"perfilId":{{perfilId}}}
+
+### Dashboard
+GET {{base}}/dashboard
+Authorization: Bearer {{token}}
+
+### Acesso sem token (401, se não houver cookie)
+GET {{base}}/usuarios
+
+### Excluir marcador de teste (confira ID)
+DELETE {{base}}/marcadores/{{marcadorId}}
+Authorization: Bearer {{token}}
+
+### Excluir perfil de teste (confira ID)
+DELETE {{base}}/perfis/{{perfilId}}
+Authorization: Bearer {{token}}
+
+### Logout
+POST {{base}}/auth/logout
+Authorization: Bearer {{token}}

@@ -1,0 +1,10 @@
+const router=require('express').Router();
+const {rateLimit}=require('express-rate-limit');
+const c=require('./auth.controller');
+const autenticar=require('../middlewares/autenticar');
+const limitar=rateLimit({windowMs:15*60*1000,limit:35,standardHeaders:true,legacyHeaders:false,message:{erro:'Muitas tentativas. Tente novamente em 15 minutos.'}});
+router.post('/auth/registrar',limitar,c.registrar);
+router.post('/auth/login',limitar,c.login);
+router.post('/auth/logout',autenticar,c.logout);
+router.get('/auth/me',autenticar,c.me);
+module.exports=router;

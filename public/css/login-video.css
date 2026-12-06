@@ -1,0 +1,214 @@
+/* Login com vídeo local, a preencher o painel esquerdo. */
+.auth-layout {
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+    min-height: 100vh;
+    min-height: 100svh;
+    background: #fff
+}
+
+.auth-video {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: #071d34;
+    min-height: 100svh;
+    min-width: 0;
+    padding: 42px clamp(24px, 4.5vw, 72px);
+    gap: 36px;
+    justify-content: space-between
+}
+
+.auth-video::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: linear-gradient(180deg, rgba(5, 21, 39, .62), transparent 26%, transparent 40%, rgba(5, 21, 39, .77) 75%, #061a2e 100%)
+}
+
+.login-video {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    pointer-events: none
+}
+
+.auth-video .brand {
+    align-self: flex-start;
+    color: #fff;
+    font-size: 1.65rem;
+    gap: 12px;
+    letter-spacing: -.04em
+}
+
+.auth-video .brand-logo {
+    width: 50px;
+    height: 50px;
+    border-radius: 13px
+}
+
+.login-visual {
+    display: grid;
+    gap: 28px;
+    min-width: 0
+}
+
+.auth-video .hero-copy {
+    margin: 0;
+    max-width: 650px
+}
+
+.auth-video .eyebrow {
+    color: #80e9de;
+    font-weight: 750;
+    letter-spacing: .15em
+}
+
+.auth-video .hero-copy h1 {
+    font-size: clamp(2.25rem, 4.1vw, 4.65rem);
+    line-height: 1.04;
+    letter-spacing: -.055em;
+    font-weight: 670;
+    margin: 16px 0 20px;
+    text-wrap: balance
+}
+
+.auth-video .hero-copy p {
+    color: #d0e9ef;
+    max-width: 460px;
+    font-size: 1rem;
+    line-height: 1.65
+}
+
+.video-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px
+}
+
+.video-controls small {
+    color: #b6d6e1;
+    font-size: .75rem
+}
+
+.video-toggle {
+    border: 1px solid #aadbe269;
+    color: #d9eff3;
+    background: #082438a8;
+    border-radius: 8px;
+    font-size: .75rem;
+    padding: 8px 12px;
+    min-height: 36px
+}
+
+.video-toggle:hover {
+    background: #155068
+}
+
+.auth-panel {
+    padding: clamp(24px, 5vw, 80px);
+    background: #fff
+}
+
+.auth-card {
+    width: min(100%, 420px)
+}
+
+.auth-logo-lockup {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    color: #092541;
+    margin-bottom: 38px;
+    font-weight: 790;
+    font-size: 2rem;
+    letter-spacing: -.055em
+}
+
+.auth-logo-lockup img {
+    width: 62px;
+    height: 62px;
+    object-fit: cover;
+    border-radius: 15px
+}
+
+.auth-logo-lockup span span {
+    color: #087e83
+}
+
+.auth-card h2 {
+    font-size: clamp(1.7rem, 2.5vw, 2.3rem);
+    color: #102b45
+}
+
+.auth-card .primary {
+    min-height: 47px
+}
+
+@media(max-width:760px) {
+    .auth-layout {
+        grid-template-columns: 1fr
+    }
+
+    .auth-panel {
+        order: -1;
+        padding: 38px 24px;
+        min-height: 65vh
+    }
+
+    .auth-video {
+        min-height: 480px;
+        padding: 28px 24px
+    }
+
+    .auth-video .hero-copy h1 {
+        font-size: 2.35rem
+    }
+
+    .auth-logo-lockup {
+        margin-bottom: 24px
+    }
+
+    .video-controls {
+        gap: 8px
+    }
+}
+
+/* Marca apenas no painel direito do login. */
+.auth-video {
+    justify-content: flex-end;
+}
+
+.auth-logo-lockup {
+    justify-content: center;
+    width: 100%;
+}
+
+.auth-video {
+    position: relative;
+}
+
+.auth-video>.brand {
+    position: absolute;
+    top: 35px;
+    right: 35px;
+    left: auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    z-index: 5;
+}
+
+.auth-video .brand-logo {
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+    object-fit: contain;
+}

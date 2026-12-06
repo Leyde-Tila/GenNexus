@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GenNexus | As conexões do seu DNA</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="icon" href="/img/logo.webp" type="image/webp">
+  <link rel="stylesheet" href="/css/login-video.css">
+  <script type="module" src="/js/main.js"></script>
+  <script type="module" src="/js/login-video.js"></script>
+</head>
+
+<body>
+  <div id="mensagem" class="toast" role="status" aria-live="polite" hidden></div>
+  <main id="entrada" class="auth-layout">
+    <section class="auth-brand auth-video">
+      <a class="brand" href="/"><img class="brand-logo" src="/img/logo.webp"
+          alt=""><span>Gen<span>Nexus</span></span><span class="brand-dot">.</span></a>
+      <video id="videoLogin" class="login-video" muted loop playsinline preload="metadata"
+        poster="/video/dna-poster.jpg" aria-hidden="true">
+        <source src="/video/dna-login.mp4" type="video/mp4">
+      </video>
+      <div class="login-visual">
+        <div class="hero-copy">
+          <span class="eyebrow">GENÉTICA · CONEXÃO · DESCOBERTA</span>
+          <h1>A tua história está escrita no teu DNA.</h1>
+          <p>Explore as suas raízes e descubra possíveis conexões familiares através de dados genéticos simulados.</p>
+        </div>
+        <div class="video-controls">
+          <small>Ciência da Computação · UFFS</small>
+          <button id="alternarVideoLogin" class="video-toggle" type="button" aria-label="Pausar animação">Pausar
+            animação</button>
+        </div>
+      </div>
+    </section>
+    <section class="auth-panel">
+      <div class="auth-card">
+        <div class="auth-logo-lockup"><img src="/img/logo.webp" alt=""><span>Gen<span>Nexus</span></span></div>
+        <span class="eyebrow">BEM-VINDO AO GENNEXUS</span>
+        <h2 id="authTitulo">Entre na sua conta</h2>
+        <p id="authSubtitulo" class="muted">Acesse seu painel e explore suas conexões.</p>
+        <form id="loginForm"><label>E-mail<input name="email" type="email" placeholder="seu@email.com" required
+              maxlength="255" autocomplete="email"></label><label>Senha<input name="senha" type="password" required
+              autocomplete="current-password" placeholder="Sua senha"></label><button class="primary full"
+            type="submit">Entrar →</button></form>
+        <form id="cadastroForm" hidden><label>Nome<input name="nome" required maxlength="100"
+              autocomplete="name"></label><label>E-mail<input name="email" type="email" required maxlength="255"
+              autocomplete="email"></label><label>Senha<input name="senha" type="password" required minlength="8"
+              maxlength="72" autocomplete="new-password"></label><button class="primary full" type="submit">Criar conta
+            →</button></form>
+        <p class="auth-switch" id="authSwitch">Ainda não tem conta? <button id="trocarAuth" class="link"
+            type="button">Cadastre-se</button></p>
+      </div>
+    </section>
+  </main>
+  <div id="sistema" class="shell" hidden>
+    <aside class="sidebar"><a class="brand" href="/"><img class="brand-logo" src="/img/logo.webp" alt=""> GenNexus<span
+          class="brand-dot">.</span></a><span class="side-label">ESPAÇO DE TRABALHO</span>
+      <nav aria-label="Navegação principal"><button data-page="dashboard" class="nav active"><span>▦</span> Visão
+          geral</button><button data-page="perfis" class="nav"><span>◉</span> Perfis genéticos</button><button
+          data-page="marcadores" class="nav"><span>≋</span> Marcadores</button><button data-page="correspondencias"
+          class="nav"><span>⌘</span> Correspondências</button><button data-page="contactos" class="nav"><span>☎</span>
+          Contactos</button><button data-page="conversas" class="nav"><span>☏</span> Conversas</button><button
+          data-page="usuarios" class="nav"><span>♙</span> <span id="menuConta">Minha conta</span></button></nav>
+      <button id="sair" class="nav logout"><span>↪</span> Sair da conta</button>
+    </aside>
+    <div class="workspace">
+      <header class="topbar"><button id="menuMobile" class="secondary menu-mobile" aria-label="Abrir menu">☰</button>
+        <div><small>GENNEXUS / <span id="breadcrumb">VISÃO GERAL</span></small>
+          <h1 id="pageTitle">Visão geral</h1>
+        </div>
+        <div class="account"><span id="avatar" class="avatar">G</span>
+          <div><strong id="nomeConta"></strong><small id="papelConta"></small></div>
+        </div>
+      </header>
+      <main class="content">
+        <section id="page-dashboard" class="page">
+          <div class="welcome">
+            <div><span class="eyebrow">EXPLORE SUAS CONEXÕES</span>
+              <h2 id="saudacao">Olá!</h2>
+              <p>Gerencie perfis, compare marcadores e conheça suas conexões simuladas.</p><button class="primary"
+                data-go="perfis">Gerenciar perfis →</button>
+            </div><span class="welcome-icon" aria-hidden="true">✳</span>
+          </div>
+          <div class="section-heading">
+            <div>
+              <h2>Seu painel</h2>
+              <p class="muted" id="escopoDashboard"></p>
+            </div><button class="secondary" id="atualizarDashboard">↻ Atualizar</button>
+          </div>
+          <div id="stats" class="stats"></div>
+          <div class="panel">
+            <div class="section-heading">
+              <div>
+                <h2>Distribuição das correspondências</h2>
+                <p class="muted">Resultados calculados a partir dos perfis autorizados.</p>
+              </div><label>Perfil de referência<select id="perfilDashboard"></select></label>
+            </div>
+            <div id="grafico" class="chart"></div>
+          </div>
+        </section>
+        <section id="page-perfis" class="page" hidden>
+          <div class="section-heading">
+            <div>
+              <h2>Meus perfis genéticos</h2>
+              <p class="muted">Cadastre seu perfil e autorize a comparação.</p>
+            </div><button class="primary" id="novoPerfil">+ Novo perfil</button>
+          </div>
+          <div class="panel" id="painelPerfil" hidden>
+            <h3 id="tituloPerfil">Novo perfil</h3>
+            <form id="perfilForm"><input name="id" type="hidden">
+              <div class="form-grid"><label>Nome do perfil<input name="nome" maxlength="100"
+                    required></label><label>País<input name="pais" maxlength="80" required></label></div><label
+                class="check"><input type="checkbox" name="consentimento"> Autorizo que este perfil fictício seja
+                comparado e que nome, país e resultados sejam exibidos a outros perfis autorizados.</label>
+              <div class="actions"><button class="primary" type="submit">Salvar perfil</button><button class="secondary"
+                  type="button" data-cancel="painelPerfil">Cancelar</button></div>
+            </form>
+          </div>
+          <div class="panel">
+            <div class="filters"><input id="buscaPerfis" aria-label="Pesquisar perfis"
+                placeholder="Pesquisar nome ou país"><select id="ordemPerfis" aria-label="Ordenar perfis">
+                <option value="nome">Nome (A–Z)</option>
+                <option value="data">Mais recentes</option>
+                <option value="pais">País (A–Z)</option>
+              </select></div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Nome</th>
+                    <th>País</th>
+                    <th>Consentimento</th>
+                    <th>Cadastro</th>
+                    <th>Ações</th>
+                  </tr>
+                </thead>
+                <tbody id="listaPerfis"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+        <section id="page-marcadores" class="page" hidden>
+          <div class="section-heading">
+            <div>
+              <h2>Marcadores genéticos</h2>
+              <p class="muted">Gerencie os marcadores de um perfil fictício.</p>
+            </div><button class="primary" id="novoMarcador">+ Novo marcador</button>
+          </div>
+          <div class="panel select-panel"><label>Perfil genético<select id="perfilMarcadores"></select></label>
+            <div><label for="csvInput">Importar CSV sintético (até 5.000 linhas)</label><input id="csvInput" type="file"
+                accept=".csv,text/csv"><button class="secondary" id="importarCsv">Importar CSV</button> <a class="link"
+                href="/exemplo.csv" download>Baixar exemplo</a></div>
+          </div>
+          <div class="panel" id="painelMarcador" hidden>
+            <h3 id="tituloMarcador">Novo marcador</h3>
+            <form id="marcadorForm"><input type="hidden" name="id">
+              <div class="form-grid"><label>Cromossoma<input name="cromossomo" type="number" min="1" max="22"
+                    required></label><label>Identificador (rsID)<input name="rsid" pattern="rs[0-9]+" maxlength="40"
+                    required placeholder="rs10001"></label><label>Posição<input name="posicao" type="number" min="1"
+                    max="2147483647" required></label><label>Genótipo<input name="genotipo" pattern="[ACGTacgt]{2}"
+                    minlength="2" maxlength="2" required placeholder="AG"></label><label>Origem sintética A<input
+                    name="origemA" maxlength="40" pattern="[A-Za-z0-9_-]+" placeholder="F1-A"></label><label>Origem
+                  sintética B<input name="origemB" maxlength="40" pattern="[A-Za-z0-9_-]+" placeholder="F2-B"></label>
+              </div>
+              <p class="notice">Os códigos de origem são rótulos artificiais de herança. Se estiverem vazios, será
+                calculada apenas a coincidência de genótipos.</p>
+              <div class="actions"><button class="primary" type="submit">Salvar marcador</button><button type="button"
+                  class="secondary" data-cancel="painelMarcador">Cancelar</button></div>
+            </form>
+          </div>
+          <div class="panel">
+            <div class="filters"><input id="buscaMarcadores" placeholder="Pesquisar rsID ou genótipo"
+                aria-label="Pesquisar marcadores"><select id="filtroCromossomo" aria-label="Filtrar cromossoma">
+                <option value="">Todos os cromossomas</option>
+              </select><select id="ordemMarcadores" aria-label="Ordenar marcadores">
+                <option value="posicao">Cromossoma / posição</option>
+                <option value="rsid">rsID</option>
+                <option value="genotipo">Genótipo</option>
+              </select></div>
+            <p class="muted" id="totalMarcadores"></p>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Cr.</th>
+                    <th>rsID</th>
+                    <th>Posição</th>
+                    <th>Genótipo</th>
+                    <th>Origens sintéticas</th>
+                    <th>Ações</th>
+                  </tr>
+                </thead>
+                <tbody id="listaMarcadores"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+        <section id="page-correspondencias" class="page" hidden>
+          <div class="section-heading">
+            <div>
+              <h2>Correspondências genéticas</h2>
+              <p class="muted">Compare um perfil próprio com todos os perfis fictícios autorizados.</p>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="filters"><label>Perfil de referência<select id="perfilComparar"></select></label><button
+                class="primary" id="comparar">⌘ Executar comparação</button></div>
+          </div>
+          <div class="panel">
+            <div class="filters"><input id="buscaCorrespondencias" placeholder="Pesquisar nome ou país"
+                aria-label="Pesquisar correspondências"><select id="filtroCorrespondencias"
+                aria-label="Filtrar correspondências">
+                <option value="todos">Todos os resultados</option>
+                <option value="parentes">Possíveis parentes</option>
+                <option value="proximos">Próximos (≥18,75%)</option>
+                <option value="primos">Primos</option>
+                <option value="distantes">Distantes</option>
+                <option value="sem">Sem correspondência</option>
+                <option value="insuficientes">Dados insuficientes</option>
+              </select><select id="ordemCorrespondencias" aria-label="Ordenar correspondências">
+                <option value="maior">Maior percentagem</option>
+                <option value="menor">Menor percentagem</option>
+                <option value="nome">Nome (A–Z)</option>
+                <option value="pais">País (A–Z)</option>
+              </select></div>
+            <p id="totalCorrespondencias" class="muted"></p>
+            <div id="listaCorrespondencias" class="matches"></div>
+          </div>
+        </section>
+        <section id="page-usuarios" class="page" hidden>
+          <div class="section-heading">
+            <div>
+              <h2 id="tituloUsuarios">Minha conta</h2>
+              <p class="muted">Gerencie os dados e as permissões de acesso.</p>
+            </div><button id="novoUsuario" class="primary" hidden>+ Novo utilizador</button>
+          </div>
+          <div class="panel" id="painelUsuario" hidden>
+            <h3 id="tituloUsuarioForm">Editar utilizador</h3>
+            <form id="usuarioForm"><input type="hidden" name="id">
+              <div class="form-grid"><label>Nome<input name="nome" maxlength="100" required></label><label>E-mail<input
+                    name="email" type="email" maxlength="255" required></label><label>Senha<input name="senha"
+                    type="password" minlength="8" maxlength="72" autocomplete="new-password"
+                    placeholder="Deixe vazia para manter"></label></div><label id="campoAtivo" class="check"
+                hidden><input name="ativo" type="checkbox"> Conta ativa</label>
+              <div class="actions"><button type="submit" class="primary">Salvar utilizador</button><button
+                  class="secondary" type="button" data-cancel="painelUsuario">Cancelar</button></div>
+            </form>
+          </div>
+          <div class="panel">
+            <div class="filters"><input id="buscaUsuarios" placeholder="Pesquisar nome ou e-mail"
+                aria-label="Pesquisar utilizadores"><select id="ordemUsuarios" aria-label="Ordenar utilizadores">
+                <option value="nome">Nome (A–Z)</option>
+                <option value="email">E-mail (A–Z)</option>
+              </select></div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Nome</th>
+                    <th>E-mail</th>
+                    <th>Perfil</th>
+                    <th>Estado</th>
+                    <th>Ações</th>
+                  </tr>
+                </thead>
+                <tbody id="listaUsuarios"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+        <section id="page-contactos" class="page" hidden>
+          <div class="section-heading">
+            <div>
+              <h2>Meus contactos</h2>
+              <p class="muted">Escolha como outras pessoas podem entrar em contacto consigo.</p>
+            </div>
+          </div>
+          <div class="panel">
+            <form id="contactosForm">
+              <div class="form-grid">
+                <label>Telefone<input name="telefone" type="tel" maxlength="30" autocomplete="tel"></label>
+                <label>WhatsApp<input name="whatsapp" type="tel" maxlength="30" placeholder="+258 ..."></label>
+                <label>E-mail de contacto<input name="emailContato" type="email" maxlength="255"
+                    autocomplete="email"></label>
+                <label>Instagram<input name="instagram" maxlength="80" placeholder="@utilizador"></label>
+                <label>Cidade / país<input name="cidade" maxlength="80"></label>
+                <label>Apresentação<textarea name="bio" maxlength="500" rows="3"
+                    placeholder="Uma breve apresentação (opcional)"></textarea></label>
+              </div><label class="check"><input name="aceitaContato" type="checkbox"> Autorizo conversas internas com
+                contas que tenham uma correspondência genética simulada positiva e também aceitem conversar.</label>
+              <label class="check"><input name="compartilhaContato" type="checkbox"> Autorizo mostrar os contactos acima
+                a essas contas. Posso usar o chat sem partilhar contactos externos.</label>
+              <p class="notice">Tudo é opcional. As permissões começam desativadas. Ao desativar conversas, o acesso às
+                conversas e aos contactos por correspondência fica suspenso.</p>
+              <button type="submit" class="primary">Salvar contactos</button>
+            </form>
+          </div>
+        </section>
+        <section id="page-conversas" class="page" hidden>
+          <div class="section-heading">
+            <div>
+              <h2>Conversas privadas</h2>
+              <p class="muted">Inicie uma conversa na página de correspondências. Ambas as contas devem autorizar o
+                contacto.</p>
+            </div><button id="atualizarConversas" class="secondary" type="button">↻ Atualizar</button>
+          </div>
+          <div class="chat-layout">
+            <div class="panel chat-list">
+              <h3>Conversas</h3>
+              <div id="listaConversas"></div>
+            </div>
+            <div class="panel chat-panel">
+              <h3 id="tituloConversa">Selecione uma conversa</h3>
+              <p id="subtituloConversa" class="muted"></p>
+              <div id="mensagensChat" class="chat-messages" aria-live="polite"></div>
+              <form id="mensagemForm" hidden><label>Mensagem<textarea name="texto" required maxlength="2000" rows="3"
+                    placeholder="Escreva uma mensagem..."></textarea></label><button class="primary"
+                  type="submit">Enviar mensagem</button></form>
+              <p class="notice">As mensagens são privadas entre participantes na aplicação, mas não têm criptografia de
+                ponta a ponta. Não partilhe informações sensíveis.</p>
+            </div>
+          </div>
+        </section>
+        <footer>GenNexus · @2026</footer>
+      </main>
+    </div>
+  </div>
+</body>
+
+</html>

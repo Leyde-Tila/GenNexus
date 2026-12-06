@@ -1,0 +1,10 @@
+const test=require('node:test');const assert=require('node:assert/strict');
+const {comparar,compartilhados}=require('../src/correspondencias/algoritmo');const {gerar}=require('../scripts/familia');
+const ana=gerar('ana');
+for(const [tipo,esperado] of [['pai',50],['mae',50],['irma',50],['meio',25],['primo',12.5],['outro',0]])test(`Família sintética: ${tipo} = ${esperado}%`,()=>{const r=comparar(ana,gerar(tipo));assert.equal(r.percentagem,esperado);assert.equal(r.comparaveis,88);assert.equal(r.cromossomos.length,22);assert.equal(r.cobertura,100);});
+test('Marcadores sem origens não produzem grau de parentesco',()=>{const r=comparar(ana,ana.map(({origemA,origemB,...m})=>m));assert.equal(r.similaridade,100);assert.equal(r.percentagem,null);});
+test('Poucos loci não produzem grau',()=>assert.equal(comparar(ana,ana.slice(0,10)).percentagem,null));
+test('Genótipos com ordem invertida têm coincidência igual',()=>assert.equal(comparar(ana,ana.map(m=>({...m,genotipo:m.genotipo.split('').reverse().join('')}))).similaridade,100));
+test('Não conta uma origem duas vezes',()=>assert.equal(compartilhados({origemA:'A',origemB:'A'},{origemA:'A',origemB:'B'}),1));
+test('Posições diferentes não são comparadas',()=>assert.equal(comparar(ana,ana.map(m=>({...m,posicao:m.posicao+1}))).comparaveis,0));
+test('Resultado é simétrico',()=>assert.deepEqual(comparar(ana,gerar('meio')),comparar(gerar('meio'),ana)));
